@@ -18,8 +18,9 @@ public class JobApplicationController {
     }
 
     @GetMapping
-    public List<JobApplicationResponse> list(@AuthenticationPrincipal User user) {
-        return service.list(user);
+    public List<JobApplicationResponse> list(@AuthenticationPrincipal User user,
+                                             @RequestParam(required = false) ApplicationStatus status) {
+        return service.list(user, status);
     }
 
     @GetMapping("/{id}")

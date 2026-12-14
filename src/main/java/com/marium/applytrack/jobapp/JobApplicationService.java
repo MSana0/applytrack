@@ -16,9 +16,11 @@ public class JobApplicationService {
         this.repo = repo;
     }
 
-    public List<JobApplicationResponse> list(User user) {
-        return repo.findAllByUserIdOrderByCreatedAtDesc(user.getId())
-                .stream().map(JobApplicationResponse::from).toList();
+    public List<JobApplicationResponse> list(User user, ApplicationStatus status) {
+        List<JobApplication> apps = (status == null)
+                ? repo.findAllByUserIdOrderByCreatedAtDesc(user.getId())
+                : repo.findAllByUserIdAndStatusOrderByCreatedAtDesc(user.getId(), status);
+        return apps.stream().map(JobApplicationResponse::from).toList();
     }
 
     public JobApplicationResponse get(User user, Long id) {
